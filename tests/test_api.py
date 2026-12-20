@@ -125,7 +125,7 @@ def test_agent_failure_marks_job_failed_without_leaking_details():
         failed = await wait_for_status(client, job["id"], "failed")
         assert failed["error"] == "agent error (RuntimeError)"
         assert "secret" not in failed["error"]
-        assert (await client.get("/healthz")).status_code == 200  # the service survives
+        assert (await client.get("/health")).status_code == 200  # the service survives
     asyncio.run(body(FakeRunner(fail=True)))
 
 

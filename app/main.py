@@ -71,8 +71,9 @@ def create_app(runner: AgentRunner | None = None, settings: Settings | None = No
             raise HTTPException(status_code=409, detail=f"job is {job.status.value}")
         return {"id": job.id, "evidence": job.evidence}
 
-    @app.get("/healthz")
-    async def healthz() -> dict:
+    # Not /healthz: Cloud Run reserves paths ending in "z", so they never reach the container.
+    @app.get("/health")
+    async def health() -> dict:
         return {"status": "ok"}
 
     return app

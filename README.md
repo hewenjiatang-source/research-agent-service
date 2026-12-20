@@ -11,7 +11,7 @@ report is written in the background.
 | `POST /reports` | `{"query": "...", "adversarial": false}` → `202` with a job id. `adversarial` runs the agent's Red/Blue review (slower, costs more). |
 | `GET /reports/{id}` | Status (`queued` / `running` / `succeeded` / `failed`), timestamps, the report when done. |
 | `GET /reports/{id}/evidence` | The evidence ledger behind the report's `[n]` citations; `409` until the job succeeds. |
-| `GET /healthz` | Liveness. |
+| `GET /health` | Liveness. (Not `/healthz`: Cloud Run reserves paths ending in `z`.) |
 
 ## Design notes
 
