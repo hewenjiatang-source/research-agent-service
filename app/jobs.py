@@ -1,0 +1,98 @@
+"""Report jobs: state, storage and execution."""
+from __future__ import annotations
+
+import asyncio
+import logging
+import uuid
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from enum import Enum
+from typing import Protocol
+
+from .runner import AgentRunner
+
+log = logging.getLogger("jobs")
+
+
+class JobStatus(str, Enum):
+    QUEUED = "queued"
+    RUNNING = "running"
+    SUCCEEDED = "succeeded"
+    FAILED = "failed"
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+@dataclass
+class Job:
+    id: str
+    query: str
+    adversarial: bool
+    status: JobStatus = JobStatus.QUEUED
+    created_at: datetime = field(default_factory=_now)
+    started_at: datetime | None = None
+    finished_at: datetime | None = None
+    error: str | None = None
+    report_markdown: str | None = None
+    evidence: list[dict] = field(default_factory=list)
+
+
+class JobStore(Protocol):
+    def add(self, job: Job) -> None: ...
+    def get(self, job_id: str) -> Job | None: ...
+
+
+class InMemoryJobStore:
+    """Jobs live in this process only: lost on restart and not shared between instances.
+
+    Fine for a single Cloud Run instance; a shared store (e.g. Firestore) is needed
+    before scaling out.
+    """
+
+    def __init__(self) -> None:
+        self._jobs: dict[str, Job] = {}
+
+    def add(self, job: Job) -> None:
+        self._jobs[job.id] = job
+
+    def get(self, job_id: str) -> Job | None:
+        return self._jobs.get(job_id)
+
+
+class JobManager:
+    def __init__(self, store: JobStore, runner: AgentRunner, max_concurrent: int, timeout_s: float):
+        self.store = store
+        self.runner = runner
+        self.timeout_s = timeout_s
+        self._slots = asyncio.Semaphore(max_concurrent)
+        self._tasks: set[asyncio.Task] = set()  # keep references so tasks are not garbage-collected
+
+    def submit(self, query: str, adversarial: bool) -> Job:
+        job = Job(id=uuid.uuid4().hex, query=query, adversarial=adversarial)
+        self.store.add(job)
+        task = asyncio.create_task(self._execute(job))
+        self._tasks.add(task)
+        task.add_done_callback(self._tasks.discard)
+        return job
+
+    async def _execute(self, job: Job) -> None:
+        async with self._slots:  # queued until a slot is free
+            job.status, job.started_at = JobStatus.RUNNING, _now()
+            log.info("job %s started", job.id)
+            try:
+                # On timeout the job is marked failed, but the worker thread cannot be
+                # killed; it ends when the agent hits its own global timeout.
+                result = await asyncio.wait_for(self.runner.run(job.query, job.adversarial), self.timeout_s)
+            except TimeoutError:
+                job.status, job.error = JobStatus.FAILED, f"timed out after {self.timeout_s:.0f} s"
+            except Exception as exc:  # noqa: BLE001 - any agent failure fails the job, not the service
+                log.exception("job %s failed", job.id)
+                job.status, job.error = JobStatus.FAILED, f"agent error ({type(exc).__name__})"
+            else:
+                job.status = JobStatus.SUCCEEDED
+                job.report_markdown, job.evidence = result.report_markdown, result.evidence
+            finally:
+                job.finished_at = _now()
+                log.info("job %s %s", job.id, job.status.value)
