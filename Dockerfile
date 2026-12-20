@@ -27,9 +27,11 @@ COPY app ./app
 RUN useradd --create-home svc && chown -R svc /opt/agent /app
 USER svc
 
+# AGENT_REF is part of the report cache key: a new agent version starts with an empty cache.
 ENV AGENT_DIR=/opt/agent \
     AGENT_CONFIG=/opt/agent/configs/finance.yaml \
+    AGENT_REF=$AGENT_REF \
     PYTHONUNBUFFERED=1 \
     PORT=8080
 
-CMD exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port "$PORT"
+CMD ["sh", "-c", "exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port \"$PORT\""]

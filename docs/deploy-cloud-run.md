@@ -42,19 +42,41 @@ for s in anthropic-api-key sec-user-agent; do
 done
 ```
 
-## 2. Deploy
+## 2. Redis (optional, for the shared cache and limits)
+
+Without `REDIS_URL` the cache and limits are in memory, which works with one instance but is lost
+whenever the instance scales to zero. With Redis they survive restarts and are shared by all instances.
+
+**Cheapest option: Upstash** (free tier, reachable over TLS from Cloud Run with no VPC setup):
+
+1. Create a Redis database at upstash.com. Pick a region close to `us-west1` (Oregon).
+2. Copy its connection URL. It starts with `rediss://` (TLS).
+3. Store it as a secret, the same way as the API key:
+
+```bash
+read -rs -p "Redis URL: " RURL; echo
+printf '%s' "$RURL" | gcloud secrets create redis-url --data-file=-; unset RURL
+gcloud secrets add-iam-policy-binding redis-url --member="serviceAccount:$SA" --role=roles/secretmanager.secretAccessor
+```
+
+Memorystore (Google's managed Redis) is the usual choice in production, but it needs a VPC connection
+and costs about $35/month at minimum even when idle.
+
+## 3. Deploy
 
 ```bash
 gcloud run deploy research-agent \
   --source . \
   --no-allow-unauthenticated \
-  --set-secrets ANTHROPIC_API_KEY=anthropic-api-key:latest,SEC_USER_AGENT=sec-user-agent:latest \
-  --set-env-vars DEFAULT_LLM_BACKEND=claude \
+  --set-secrets ANTHROPIC_API_KEY=anthropic-api-key:latest,SEC_USER_AGENT=sec-user-agent:latest,REDIS_URL=redis-url:latest \
+  --set-env-vars DEFAULT_LLM_BACKEND=claude,RATE_LIMIT_BURST=5,RATE_LIMIT_PER_HOUR=10,DAILY_REPORT_LIMIT=20 \
   --memory 2Gi --cpu 1 \
   --no-cpu-throttling \
   --min-instances 0 --max-instances 1 \
   --timeout 300
 ```
+
+Without Redis, leave `,REDIS_URL=redis-url:latest` out of `--set-secrets`.
 
 Why these flags:
 
@@ -62,13 +84,14 @@ Why these flags:
 |---|---|
 | `--no-allow-unauthenticated` | Only callers with IAM permission can use it; a public URL would let anyone spend your Claude budget. |
 | `--no-cpu-throttling` | Reports are written in a background task after `POST` returns. With the default, Cloud Run throttles CPU outside requests and the job would stall. |
-| `--max-instances 1` | Jobs are kept in memory. With two instances, a `GET` could land on the instance that does not have the job. Lift this once jobs are in a shared store. |
+| `--max-instances 1` | Jobs are kept in memory. With two instances, a `GET` could land on the instance that does not have the job. Lift this once jobs are in a shared store (the cache and limits are already shared through Redis). |
 | `--min-instances 0` | Scales to zero when idle, so it costs nothing between uses. An instance that scales down loses its in-memory jobs. |
 | `--memory 2Gi` | The agent's dependencies (torch, transformers) are large. |
+| `DAILY_REPORT_LIMIT=20` | Caps agent runs per day across all callers, below what the monthly Anthropic limit allows. |
 
 The first build takes several minutes because of the agent's dependencies.
 
-## 3. Call it
+## 4. Call it
 
 ```bash
 URL="$(gcloud run services describe research-agent --format='value(status.url)')"
@@ -82,7 +105,10 @@ curl -s "$URL/reports/JOB_ID" -H "Authorization: Bearer $TOKEN"
 curl -s "$URL/reports/JOB_ID/evidence" -H "Authorization: Bearer $TOKEN"
 ```
 
-## 4. Logs and teardown
+Sending the same question again returns `200` with `"cached": true` and the stored report, with no
+agent run. Past the rate limit, `POST` returns `429` with a `Retry-After` header.
+
+## 5. Logs and teardown
 
 ```bash
 gcloud run services logs read research-agent --limit 100

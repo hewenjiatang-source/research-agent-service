@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Protocol
 
+from .cache import CachedReport, ReportCache
 from .runner import AgentRunner
 
 log = logging.getLogger("jobs")
@@ -37,6 +38,8 @@ class Job:
     error: str | None = None
     report_markdown: str | None = None
     evidence: list[dict] = field(default_factory=list)
+    cache_key: str | None = None
+    cached: bool = False  # served from the report cache, no agent run
 
 
 class JobStore(Protocol):
@@ -62,19 +65,37 @@ class InMemoryJobStore:
 
 
 class JobManager:
-    def __init__(self, store: JobStore, runner: AgentRunner, max_concurrent: int, timeout_s: float):
+    def __init__(self, store: JobStore, runner: AgentRunner, max_concurrent: int, timeout_s: float,
+                 cache: ReportCache | None = None):
         self.store = store
         self.runner = runner
         self.timeout_s = timeout_s
+        self.cache = cache
         self._slots = asyncio.Semaphore(max_concurrent)
         self._tasks: set[asyncio.Task] = set()  # keep references so tasks are not garbage-collected
+        self._inflight: dict[str, Job] = {}     # cache key -> job not finished yet
 
-    def submit(self, query: str, adversarial: bool) -> Job:
-        job = Job(id=uuid.uuid4().hex, query=query, adversarial=adversarial)
+    def inflight(self, cache_key: str) -> Job | None:
+        """A queued or running job for the same question, if any (this instance only)."""
+        return self._inflight.get(cache_key)
+
+    def submit(self, query: str, adversarial: bool, cache_key: str | None = None) -> Job:
+        job = Job(id=uuid.uuid4().hex, query=query, adversarial=adversarial, cache_key=cache_key)
         self.store.add(job)
+        if cache_key is not None:
+            self._inflight[cache_key] = job
         task = asyncio.create_task(self._execute(job))
         self._tasks.add(task)
         task.add_done_callback(self._tasks.discard)
+        return job
+
+    def add_cached(self, query: str, adversarial: bool, cache_key: str, report: CachedReport) -> Job:
+        """A job that is already finished, filled from the report cache."""
+        now = _now()
+        job = Job(id=uuid.uuid4().hex, query=query, adversarial=adversarial, status=JobStatus.SUCCEEDED,
+                  created_at=now, started_at=now, finished_at=now, report_markdown=report.report_markdown,
+                  evidence=report.evidence, cache_key=cache_key, cached=True)
+        self.store.add(job)
         return job
 
     async def _execute(self, job: Job) -> None:
@@ -93,6 +114,10 @@ class JobManager:
             else:
                 job.status = JobStatus.SUCCEEDED
                 job.report_markdown, job.evidence = result.report_markdown, result.evidence
+                if self.cache is not None and job.cache_key is not None:  # failures are not cached
+                    await self.cache.put(job.cache_key, CachedReport(result.report_markdown, result.evidence))
             finally:
                 job.finished_at = _now()
+                if job.cache_key is not None and self._inflight.get(job.cache_key) is job:
+                    del self._inflight[job.cache_key]
                 log.info("job %s %s", job.id, job.status.value)
