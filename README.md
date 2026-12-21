@@ -63,7 +63,8 @@ Without it they are in memory (one process), which is what the unit tests and lo
   `redis_error` with the component.
 - **Traces.** OpenTelemetry spans for the request (FastAPI instrumentation), `cache.lookup`,
   `rate_limit.acquire`, `quota.take`, and the background `report.job` with `report.queue_wait`, `agent.run`
-  and `cache.store`. With `OTEL_TRACES_EXPORTER=gcp` they go to Cloud Trace and join the trace Cloud Run
+  (with one `anthropic.messages.create` child per Claude call, from the Anthropic SDK) and `cache.store`.
+  Every trace is recorded, not only the requests Cloud Run samples. With `OTEL_TRACES_EXPORTER=gcp` they go to Cloud Trace and join the trace Cloud Run
   starts for the request. Every log line carries the trace id, so a log entry opens its trace.
 - **Metrics without a metrics server.** Log-based metrics (`monitoring/metrics/`) turn those events into
   counters and latency distributions: `report_run_seconds`, `report_queue_wait_seconds`, `report_jobs`,
@@ -84,8 +85,10 @@ Without it they are in memory (one process), which is what the unit tests and lo
 - SEC requests are cached and rate limited inside the agent, per process; they don't use Redis yet.
 - The caller id comes from a token that Cloud Run verifies. If the service were made public, the limiter
   would have to verify the token itself.
-- Spans stop at the agent boundary: planning, tool calls and Claude calls inside the agent are one
-  `agent.run` span. Instrumenting the agent itself would show where the minutes go.
+- Inside `agent.run`, only the Claude calls show up (the Anthropic SDK emits an
+  `anthropic.messages.create` span per call once a tracer provider is set). SEC fetches, retrieval
+  and planning steps are not spans yet. In one traced run, 20 Claude calls took about 109 s of a
+  145 s run; the rest is untraced agent work.
 - The image is large because the agent's requirements include torch and transformers.
 
 ## Run locally
