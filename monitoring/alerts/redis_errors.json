@@ -1,0 +1,35 @@
+{
+  "displayName": "research-agent: Redis errors",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "Redis calls failing in the last 10 min",
+      "conditionThreshold": {
+        "filter": "metric.type=\"logging.googleapis.com/user/redis_errors\" AND resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"research-agent\"",
+        "aggregations": [
+          {
+            "alignmentPeriod": "600s",
+            "perSeriesAligner": "ALIGN_SUM",
+            "crossSeriesReducer": "REDUCE_SUM"
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0,
+        "duration": "0s",
+        "trigger": {
+          "count": 1
+        }
+      }
+    }
+  ],
+  "notificationChannels": [
+    "${CHANNEL}"
+  ],
+  "alertStrategy": {
+    "autoClose": "86400s"
+  },
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "Redis calls are failing. The service fails open: the cache misses and the rate limit and daily quota allow every request, so cost is only capped by the Anthropic monthly limit until Redis is back."
+  }
+}

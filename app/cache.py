@@ -14,7 +14,7 @@ import time
 from dataclasses import dataclass
 from typing import Callable, Protocol
 
-log = logging.getLogger("cache")
+from .observability import event
 
 
 @dataclass
@@ -64,8 +64,8 @@ class RedisReportCache:
     async def get(self, key: str) -> CachedReport | None:
         try:
             raw = await self.redis.get(self.prefix + key)
-        except Exception:  # noqa: BLE001
-            log.warning("report cache unavailable, treating as a miss", exc_info=True)
+        except Exception as exc:  # noqa: BLE001
+            event("redis_error", logging.WARNING, component="cache_get", error_type=type(exc).__name__)
             return None
         if raw is None:
             return None
@@ -76,5 +76,5 @@ class RedisReportCache:
         raw = json.dumps({"report_markdown": report.report_markdown, "evidence": report.evidence})
         try:
             await self.redis.set(self.prefix + key, raw, ex=int(self.ttl_s))
-        except Exception:  # noqa: BLE001
-            log.warning("could not store report in cache", exc_info=True)
+        except Exception as exc:  # noqa: BLE001
+            event("redis_error", logging.WARNING, component="cache_put", error_type=type(exc).__name__)

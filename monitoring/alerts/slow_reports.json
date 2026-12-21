@@ -1,0 +1,35 @@
+{
+  "displayName": "research-agent: reports slow (p95 over 5 min)",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "p95 agent run time over 1 h above 300 s",
+      "conditionThreshold": {
+        "filter": "metric.type=\"logging.googleapis.com/user/report_run_seconds\" AND resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"research-agent\" AND metric.label.outcome=\"succeeded\"",
+        "aggregations": [
+          {
+            "alignmentPeriod": "3600s",
+            "perSeriesAligner": "ALIGN_DELTA",
+            "crossSeriesReducer": "REDUCE_PERCENTILE_95"
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 300,
+        "duration": "0s",
+        "trigger": {
+          "count": 1
+        }
+      }
+    }
+  ],
+  "notificationChannels": [
+    "${CHANNEL}"
+  ],
+  "alertStrategy": {
+    "autoClose": "86400s"
+  },
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "The 95th percentile of successful agent runs over the last hour is above 5 minutes (usual: 2-3 min). Check Cloud Trace for the slow `agent.run` spans and the Claude / SEC latency."
+  }
+}

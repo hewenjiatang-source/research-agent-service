@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Callable, Protocol
 
-log = logging.getLogger("limits")
+from .observability import event
 
 
 @dataclass(frozen=True)
@@ -90,10 +90,10 @@ class RedisTokenBucket:
     async def acquire(self, key: str) -> Decision:
         try:
             allowed, retry = await self._script(keys=[self.prefix + key], args=[self.capacity, self.per_second])
-        except Exception:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
             # Fail open: a Redis outage should not take the API down. The Anthropic
-            # monthly spend limit still caps the cost.
-            log.warning("rate limiter unavailable, allowing request", exc_info=True)
+            # monthly spend limit still caps the cost, and the redis_error alert fires.
+            event("redis_error", logging.WARNING, component="rate_limiter", error_type=type(exc).__name__)
             return Decision(True)
         return Decision(bool(int(allowed)), float(retry))
 
@@ -126,8 +126,8 @@ class RedisDailyQuota:
             pipe.incr(key)
             pipe.expire(key, 2 * 86400)
             count, _ = await pipe.execute()
-        except Exception:  # noqa: BLE001
-            log.warning("daily quota unavailable, allowing request", exc_info=True)
+        except Exception as exc:  # noqa: BLE001
+            event("redis_error", logging.WARNING, component="daily_quota", error_type=type(exc).__name__)
             return True
         if count > self.limit:
             # Over the limit: undo this increment so the count stays at the real number of reports.

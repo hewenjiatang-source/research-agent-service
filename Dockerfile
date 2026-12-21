@@ -32,6 +32,8 @@ ENV AGENT_DIR=/opt/agent \
     AGENT_CONFIG=/opt/agent/configs/finance.yaml \
     AGENT_REF=$AGENT_REF \
     PYTHONUNBUFFERED=1 \
+    LOG_FORMAT=json \
     PORT=8080
 
-CMD ["sh", "-c", "exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port \"$PORT\""]
+# No uvicorn access log: Cloud Run already logs every request with its latency.
+CMD ["sh", "-c", "exec uvicorn app.main:create_app --factory --host 0.0.0.0 --port \"$PORT\" --no-access-log"]

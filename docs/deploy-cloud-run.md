@@ -20,6 +20,9 @@ longer give that account permissions automatically, so grant the build role expl
 ```bash
 SA="$(gcloud projects describe PROJECT_ID --format='value(projectNumber)')-compute@developer.gserviceaccount.com"
 gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:$SA" --role=roles/run.builder
+# lets the service send traces to Cloud Trace
+gcloud services enable cloudtrace.googleapis.com
+gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:$SA" --role=roles/cloudtrace.agent
 ```
 
 Set a **budget alert** (Billing → Budgets & alerts, e.g. $10/month) and a **monthly
@@ -69,7 +72,7 @@ gcloud run deploy research-agent \
   --source . \
   --no-allow-unauthenticated \
   --set-secrets ANTHROPIC_API_KEY=anthropic-api-key:latest,SEC_USER_AGENT=sec-user-agent:latest,REDIS_URL=redis-url:latest \
-  --set-env-vars DEFAULT_LLM_BACKEND=claude,RATE_LIMIT_BURST=5,RATE_LIMIT_PER_HOUR=10,DAILY_REPORT_LIMIT=20 \
+  --set-env-vars DEFAULT_LLM_BACKEND=claude,RATE_LIMIT_BURST=5,RATE_LIMIT_PER_HOUR=10,DAILY_REPORT_LIMIT=20,OTEL_TRACES_EXPORTER=gcp,GOOGLE_CLOUD_PROJECT=PROJECT_ID \
   --memory 2Gi --cpu 1 \
   --no-cpu-throttling \
   --min-instances 0 --max-instances 1 \
@@ -108,7 +111,25 @@ curl -s "$URL/reports/JOB_ID/evidence" -H "Authorization: Bearer $TOKEN"
 Sending the same question again returns `200` with `"cached": true` and the stored report, with no
 agent run. Past the rate limit, `POST` returns `429` with a `Retry-After` header.
 
-## 5. Logs and teardown
+## 5. Monitoring: dashboard and alerts
+
+```bash
+python scripts/setup_monitoring.py --project PROJECT_ID --email you@example.com --dry-run   # see what it will create
+python scripts/setup_monitoring.py --project PROJECT_ID --email you@example.com
+```
+
+It creates the log-based metrics, an email notification channel, five alert policies and the
+`research-agent` dashboard (Monitoring → Dashboards). Run it again after changing `monitoring/`;
+add `--replace` to recreate alerts and the dashboard. Log-based metrics only count logs written after
+they exist, so the charts fill in as the service is used.
+
+Exact p50/p95 from the logs:
+
+```bash
+python scripts/latency_report.py --project PROJECT_ID --days 7
+```
+
+## 6. Logs and teardown
 
 ```bash
 gcloud run services logs read research-agent --limit 100

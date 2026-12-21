@@ -1,0 +1,35 @@
+{
+  "displayName": "research-agent: daily report limit reached",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "quota_exceeded responses in the last hour",
+      "conditionThreshold": {
+        "filter": "metric.type=\"logging.googleapis.com/user/report_requests\" AND resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"research-agent\" AND metric.label.outcome=\"quota_exceeded\"",
+        "aggregations": [
+          {
+            "alignmentPeriod": "3600s",
+            "perSeriesAligner": "ALIGN_SUM",
+            "crossSeriesReducer": "REDUCE_SUM"
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0,
+        "duration": "0s",
+        "trigger": {
+          "count": 1
+        }
+      }
+    }
+  ],
+  "notificationChannels": [
+    "${CHANNEL}"
+  ],
+  "alertStrategy": {
+    "autoClose": "86400s"
+  },
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "Requests were refused because DAILY_REPORT_LIMIT was reached. Either real demand grew or something is submitting in a loop; check `report_request` logs by `caller`."
+  }
+}

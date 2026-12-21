@@ -1,0 +1,35 @@
+{
+  "displayName": "research-agent: report jobs failing",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "failed or timed-out jobs in the last 30 min",
+      "conditionThreshold": {
+        "filter": "metric.type=\"logging.googleapis.com/user/report_jobs\" AND resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"research-agent\" AND metric.label.outcome=one_of(\"failed\",\"timeout\")",
+        "aggregations": [
+          {
+            "alignmentPeriod": "1800s",
+            "perSeriesAligner": "ALIGN_SUM",
+            "crossSeriesReducer": "REDUCE_SUM"
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0,
+        "duration": "0s",
+        "trigger": {
+          "count": 1
+        }
+      }
+    }
+  ],
+  "notificationChannels": [
+    "${CHANNEL}"
+  ],
+  "alertStrategy": {
+    "autoClose": "86400s"
+  },
+  "documentation": {
+    "mimeType": "text/markdown",
+    "content": "A report job failed or timed out. Check the `job_finished` logs (`error_type` field) and the trace of the job."
+  }
+}

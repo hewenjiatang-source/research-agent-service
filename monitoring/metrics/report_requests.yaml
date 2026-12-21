@@ -1,0 +1,13 @@
+description: POST /reports by outcome (submitted, cache_hit, dedup, rate_limited, quota_exceeded).
+filter: >-
+  resource.type="cloud_run_revision" AND resource.labels.service_name="research-agent"
+  AND jsonPayload.event="report_request"
+metricDescriptor:
+  metricKind: DELTA
+  valueType: INT64
+  unit: "1"
+  labels:
+  - key: outcome
+    valueType: STRING
+labelExtractors:
+  outcome: EXTRACT(jsonPayload.outcome)

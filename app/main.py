@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from .cache import InMemoryReportCache, RedisReportCache, ReportCache, cache_key
 from .identity import caller_id
 from .jobs import InMemoryJobStore, Job, JobManager, JobStatus
+from .observability import caller_hash, event, setup_logging, setup_tracing, tracer
 from .limits import (DailyQuota, InMemoryDailyQuota, InMemoryTokenBucket, RateLimiter, RedisDailyQuota,
                      RedisTokenBucket, retry_after_header)
 from .runner import AgentRunner, FinanceAgentRunner
@@ -67,8 +68,9 @@ def _backends(settings: Settings):
 def create_app(runner: AgentRunner | None = None, settings: Settings | None = None,
                cache: ReportCache | None = None, limiter: RateLimiter | None = None,
                quota: DailyQuota | None = None) -> FastAPI:
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     settings = settings or Settings.from_env()
+    setup_logging(settings.log_format == "json", settings.project_id)
+    tracer_provider = setup_tracing(settings.traces_exporter, settings.project_id)
     runner = runner or FinanceAgentRunner(settings.agent_dir, settings.agent_config)
     redis_client, default_cache, default_limiter, default_quota = _backends(settings)
     cache, limiter, quota = cache or default_cache, limiter or default_limiter, quota or default_quota
@@ -79,9 +81,14 @@ def create_app(runner: AgentRunner | None = None, settings: Settings | None = No
         yield
         if redis_client is not None:
             await redis_client.aclose()
+        if tracer_provider is not None:
+            tracer_provider.shutdown()  # flush spans still in the batch
 
     app = FastAPI(title="Research Agent Service", version="0.2.0", lifespan=lifespan)
     app.state.manager = manager
+    if tracer_provider is not None:
+        from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
+        FastAPIInstrumentor.instrument_app(app, tracer_provider=tracer_provider, excluded_urls="health")
 
     def get_job(request: Request, job_id: str) -> Job:
         job = request.app.state.manager.store.get(job_id)
@@ -97,30 +104,44 @@ def create_app(runner: AgentRunner | None = None, settings: Settings | None = No
     async def create_report(body: ReportRequest, request: Request):
         query = body.query.strip()
         key = cache_key(query, body.adversarial, settings.agent_version)
+        caller = caller_hash(caller_id(request))
+
+        def logged(outcome: str, job_id: str | None = None, level: int = logging.INFO) -> None:
+            event("report_request", level, outcome=outcome, caller=caller, job_id=job_id,
+                  adversarial=body.adversarial)
 
         # 1. Same question answered recently: return the stored report (no agent run, no limit used).
-        hit = await cache.get(key)
+        with tracer.start_as_current_span("cache.lookup") as span:
+            hit = await cache.get(key)
+            span.set_attribute("cache.hit", hit is not None)
         if hit is not None:
-            log.info("cache hit")
-            return JSONResponse(status_code=200, content=JobView.of(
-                manager.add_cached(query, body.adversarial, key, hit)).model_dump(mode="json"))
+            job = manager.add_cached(query, body.adversarial, key, hit)
+            logged("cache_hit", job.id)
+            return JSONResponse(status_code=200, content=JobView.of(job).model_dump(mode="json"))
 
         # 2. Same question already being answered: return that job instead of starting another.
         running = manager.inflight(key)
         if running is not None:
+            logged("dedup", running.id)
             return JobView.of(running)
 
         # 3. Only requests that will run the agent count against the limits.
-        caller = caller_id(request)
-        decision = await limiter.acquire(caller)
+        with tracer.start_as_current_span("rate_limit.acquire") as span:
+            decision = await limiter.acquire(caller_id(request))
+            span.set_attribute("rate_limit.allowed", decision.allowed)
         if not decision.allowed:
-            log.info("rate limited caller=%s retry_after=%.0fs", caller, decision.retry_after_s)
+            logged("rate_limited")
             return too_many("rate limit exceeded, retry later", decision.retry_after_s)
-        if not await quota.take():
-            log.warning("daily report limit reached")
+        with tracer.start_as_current_span("quota.take") as span:
+            within_quota = await quota.take()
+            span.set_attribute("quota.allowed", within_quota)
+        if not within_quota:
+            logged("quota_exceeded", level=logging.WARNING)
             return too_many("daily report limit reached", 3600)
 
-        return JobView.of(manager.submit(query, body.adversarial, key))
+        job = manager.submit(query, body.adversarial, key)
+        logged("submitted", job.id)
+        return JobView.of(job)
 
     @app.get("/reports/{job_id}", response_model=JobView)
     async def get_report(job_id: str, request: Request) -> JobView:

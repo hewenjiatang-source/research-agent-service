@@ -17,6 +17,9 @@ class Settings:
     rate_burst: int = 5            # reports a caller can start back to back
     rate_per_hour: float = 10      # sustained reports per caller per hour
     daily_report_limit: int = 50   # agent runs per UTC day, all callers together
+    log_format: str = "text"       # "json" on Cloud Run: one JSON object per line for Cloud Logging
+    traces_exporter: str | None = None  # "gcp" (Cloud Trace), "console", or unset (no tracing)
+    project_id: str | None = None  # GCP project, for trace ids in logs and the Cloud Trace exporter
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -37,4 +40,7 @@ class Settings:
             rate_burst=int(e("RATE_LIMIT_BURST", "5")),
             rate_per_hour=float(e("RATE_LIMIT_PER_HOUR", "10")),
             daily_report_limit=int(e("DAILY_REPORT_LIMIT", "50")),
+            log_format=e("LOG_FORMAT", "text"),
+            traces_exporter=e("OTEL_TRACES_EXPORTER") or None,
+            project_id=e("GOOGLE_CLOUD_PROJECT") or None,
         )

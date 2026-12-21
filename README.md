@@ -54,6 +54,28 @@ Without it they are in memory (one process), which is what the unit tests and lo
 - **Redis outage fails open.** The cache counts as a miss and the limits allow the request, with a warning
   in the logs: an outage shouldn't take the API down. The Anthropic monthly spend limit still caps the cost.
 
+### Observability
+
+- **Structured logs.** On Cloud Run (`LOG_FORMAT=json`) every line is a JSON object that Cloud Logging parses.
+  Each `POST /reports` logs a `report_request` event with its `outcome` (`submitted`, `cache_hit`, `dedup`,
+  `rate_limited`, `quota_exceeded`) and a hash of the caller (not the email). Each job logs `job_finished`
+  with `outcome`, `error_type`, `queue_wait_s`, `run_s` and `evidence_count`. Redis failures log
+  `redis_error` with the component.
+- **Traces.** OpenTelemetry spans for the request (FastAPI instrumentation), `cache.lookup`,
+  `rate_limit.acquire`, `quota.take`, and the background `report.job` with `report.queue_wait`, `agent.run`
+  and `cache.store`. With `OTEL_TRACES_EXPORTER=gcp` they go to Cloud Trace and join the trace Cloud Run
+  starts for the request. Every log line carries the trace id, so a log entry opens its trace.
+- **Metrics without a metrics server.** Log-based metrics (`monitoring/metrics/`) turn those events into
+  counters and latency distributions: `report_run_seconds`, `report_queue_wait_seconds`, `report_jobs`,
+  `report_requests`, `redis_errors`. HTTP latency comes from Cloud Run's built-in metrics.
+- **Dashboard and alerts** (`monitoring/`): p50/p95 run time, queue wait, outcomes, HTTP p95, instances.
+  Alerts email on failed or timed-out jobs, p95 run time over 5 min, any 5xx, Redis errors (the service fails
+  open, so an outage would otherwise be silent) and the daily limit being reached.
+  `python scripts/setup_monitoring.py --project P --email you@example.com` creates all of it (`--dry-run` first).
+- **Exact percentiles.** `python scripts/latency_report.py --project P` reads the `job_finished` logs and
+  prints n, p50, p95 and max of the agent run time and the cache hit rate. The dashboard's percentiles are
+  estimates from histogram buckets; this script's are exact for the logged jobs.
+
 ## Known limitations (next steps)
 
 - Jobs are kept **in memory**: lost on restart and not shared between instances, so the service runs with
@@ -62,7 +84,8 @@ Without it they are in memory (one process), which is what the unit tests and lo
 - SEC requests are cached and rate limited inside the agent, per process; they don't use Redis yet.
 - The caller id comes from a token that Cloud Run verifies. If the service were made public, the limiter
   would have to verify the token itself.
-- No metrics or tracing yet.
+- Spans stop at the agent boundary: planning, tool calls and Claude calls inside the agent are one
+  `agent.run` span. Instrumenting the agent itself would show where the minutes go.
 - The image is large because the agent's requirements include torch and transformers.
 
 ## Run locally
@@ -96,6 +119,9 @@ Deploying: see [docs/deploy-cloud-run.md](docs/deploy-cloud-run.md).
 | `RATE_LIMIT_PER_HOUR` | `10` | Sustained reports per caller per hour |
 | `DAILY_REPORT_LIMIT` | `50` | Agent runs per UTC day, all callers |
 | `AGENT_REF` | set in the image | Agent commit; part of the cache key |
+| `LOG_FORMAT` | `json` in the image, else `text` | JSON lines for Cloud Logging |
+| `OTEL_TRACES_EXPORTER` | unset | `gcp` (Cloud Trace) or `console`; unset means no tracing |
+| `GOOGLE_CLOUD_PROJECT` | unset | Project id for trace ids in logs and the Cloud Trace exporter |
 
 ## License
 
