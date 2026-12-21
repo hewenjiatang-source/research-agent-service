@@ -1,5 +1,7 @@
 # Research Agent Service
 
+[![CI](https://github.com/hewenjiatang-source/research-agent-service/actions/workflows/ci.yml/badge.svg)](https://github.com/hewenjiatang-source/research-agent-service/actions/workflows/ci.yml)
+
 An HTTP service around my [finance research agent](https://github.com/hewenjiatang-source/finance-research-agent):
 submit a question about SEC filings, then poll for a cited report and its evidence. Runs on Google Cloud Run.
 
@@ -76,6 +78,22 @@ Without it they are in memory (one process), which is what the unit tests and lo
 - **Exact percentiles.** `python scripts/latency_report.py --project P` reads the `job_finished` logs and
   prints n, p50, p95 and max of the agent run time and the cache hit rate. The dashboard's percentiles are
   estimates from histogram buckets; this script's are exact for the logged jobs.
+
+### Eval regression in CI
+
+Tests pass even when an agent change makes the reports worse, so CI also scores reports.
+Fixed 10-K questions (Apple, Microsoft, JPMorgan) are checked against SEC XBRL gold values with the
+agent repo's scorer: headline numbers (revenue, net income, diluted EPS), accuracy of mapped numbers,
+citation precision and hard flags (dangling citation ids, 1000x scale errors, cited sources that
+don't contain the number). `eval/gate.py` compares a run with the committed `eval/baseline.json`:
+strict per case for headline numbers and flags, with a tolerance for the pooled rates that vary
+between runs.
+
+- Every push: unit tests, the image build, and a re-score of the stored baseline reports (no API calls).
+- By hand and on PRs that change the pinned agent version: the live eval builds the image and runs the
+  cases with the service's own runner, then applies the gate.
+
+Details, secrets and how to update the baseline: [docs/eval.md](docs/eval.md).
 
 ## Known limitations (next steps)
 

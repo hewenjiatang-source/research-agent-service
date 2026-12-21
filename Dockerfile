@@ -21,6 +21,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
+# The eval harness ships in the image so the live eval runs the exact code that is deployed.
+COPY eval ./eval
 
 # Run as a non-root user. The agent writes its SQLite memory store to data/memory.db
 # relative to the working directory (/app), so /app must be writable.

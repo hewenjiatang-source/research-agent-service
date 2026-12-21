@@ -1,0 +1,244 @@
+{
+ "evidence": [
+  {
+   "id": 1,
+   "kind": "sec_filing_index",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm",
+   "title": "SEC filings index \u2014 JPMORGAN CHASE & CO",
+   "text": "10-K | filed 2026-02-13 | period 2025-12-31 | accn 0001628280-26-008131 | https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm",
+   "meta": {
+    "company": {
+     "cik": 19617,
+     "ticker": "JPM",
+     "name": "JPMORGAN CHASE & CO"
+    }
+   }
+  },
+  {
+   "id": 2,
+   "kind": "xbrl_facts",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+   "title": "XBRL company facts \u2014 JPMORGAN CHASE & CO",
+   "text": "revenue (Revenues) | FY2024 | period 2024-01-01..2024-12-31 | value 177556000000 USD (177,556.0 million USD (= 177.556 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nrevenue (Revenues) | FY2023 | period 2023-01-01..2023-12-31 | value 158104000000 USD (158,104.0 million USD (= 158.104 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nnet_income (NetIncomeLoss) | FY2024 | period 2024-01-01..2024-12-31 | value 58471000000 USD (58,471.0 million USD (= 58.471 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nnet_income (NetIncomeLoss) | FY2023 | period 2023-01-01..2023-12-31 | value 49552000000 USD (49,552.0 million USD (= 49.552 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\neps_diluted (EarningsPerShareDiluted) | FY2024 | period 2024-01-01..2024-12-31 | value 19.75 USD/shares (19.75 USD per share) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\neps_diluted (EarningsPerShareDiluted) | FY2023 | period 2023-01-01..2023-12-31 | value 16.23 USD/shares (16.23 USD per share) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\noperating_cash_flow (NetCashProvidedByUsedInOperatingActivities) | FY2024 | period 2024-01-01..2024-12-31 | value -42012000000 USD (-42,012.0 million USD (= -42.012 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\noperating_cash_flow (NetCashProvidedByUsedInOperatingActivities) | FY2023 | period 2023-01-01..2023-12-31 | value 12974000000 USD (12,974.0 million USD (= 12.974 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_assets (Assets) | FY2024 | period instant..2024-12-31 | value 4002814000000 USD (4,002,814.0 million USD (= 4,002.814 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_assets (Assets) | FY2023 | period instant..2023-12-31 | value 3875393000000 USD (3,875,393.0 million USD (= 3,875.393 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270",
+   "meta": {
+    "company": {
+     "cik": 19617,
+     "ticker": "JPM",
+     "name": "JPMORGAN CHASE & CO"
+    }
+   }
+  },
+  {
+   "id": 3,
+   "kind": "xbrl_facts",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+   "title": "XBRL company facts \u2014 JPMORGAN CHASE & CO",
+   "text": "revenue (Revenues) | FY2023 | period 2023-01-01..2023-12-31 | value 158104000000 USD (158,104.0 million USD (= 158.104 billion)) | 10-K filed 2024-02-16 | accn 0000019617-24-000225\nrevenue (Revenues) | FY2022 | period 2022-01-01..2022-12-31 | value 128695000000 USD (128,695.0 million USD (= 128.695 billion)) | 10-K filed 2024-02-16 | accn 0000019617-24-000225\nnet_income (NetIncomeLoss) | FY2023 | period 2023-01-01..2023-12-31 | value 49552000000 USD (49,552.0 million USD (= 49.552 billion)) | 10-K filed 2024-02-16 | accn 0000019617-24-000225\nnet_income (NetIncomeLoss) | FY2022 | period 2022-01-01..2022-12-31 | value 37676000000 USD (37,676.0 million USD (= 37.676 billion)) | 10-K filed 2024-02-16 | accn 0000019617-24-000225\ntotal_assets (Assets) | FY2023 | period instant..2023-12-31 | value 3875393000000 USD (3,875,393.0 million USD (= 3,875.393 billion)) | 10-K filed 2024-02-16 | accn 0000019617-24-000225\ntotal_assets (Assets) | FY2022 | period instant..2022-12-31 | value 3665743000000 USD (3,665,743.0 million USD (= 3,665.743 billion)) | 10-K filed 2024-02-16 | accn 0000019617-24-000225",
+   "meta": {
+    "company": {
+     "cik": 19617,
+     "ticker": "JPM",
+     "name": "JPMORGAN CHASE & CO"
+    }
+   }
+  },
+  {
+   "id": 4,
+   "kind": "sec_filing_text",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/jpm-20241231.htm",
+   "title": "SEC filing jpm-20241231.htm \u2014 full document (head) / keyword passages ['Consolidated Financial Highlights', 'Consolidated statements of income', 'Consolidated balance sheets', 'Index to Consolidated Financial Statements']",
+   "text": "n Chase Foundation recorded in the second quarter of 2024.\nThe prior year included the impact to income tax expense associated with the First Republic acquisition that was reflected in the estimated bargain purchase gain, and an income tax benefit related to the finalization of certain income tax regulations, both of which resulted in a reduction in the Firm's effective tax rate.\nRefer to Note 25 for additional information.\n\n62 | JPMorgan Chase & Co./2024 Form 10-K\n\nCONSOLIDATED BALANCE SHEETS AND CASH FLOWS ANALYSIS\n\nConsolidated balance sheets analysis\nThe following is a discussion of the significant changes between December 31, 2024 and 2023. Refer to pages 161\u2013164 for a discussion of the Critical Accounting Estimates Used by the Firm that affect the Consolidated Balance Sheets.\n\nSelected Consolidated balance sheets data\n\nDecember 31, (in millions) | 2024 | 2023 | Change\n\nAssets\n\nCash and due from banks | $23,372 | $29,066 | (20)%\n\nDeposits with banks | 445,945 | 595,085 | (25)\n\nFederal funds sold and securities purchased under resale agreements | 295,001 | 276,152 | 7\n\nSecurities borrowed | 219,546 | 200,436 | 10\n\nTrading assets | 637,784 | 540,607 | 18\n\nAvailable-for-sale securities | 406,852 | 201,704 | 102\n\nHeld-to-maturity securities | 274,468 | 369,848 | (26)\n\nInvestment securities, net of allowance for credit losses | 681,320 | 571,552 | 19\n\nLoans | 1,347,988 | 1,323,706 | 2\n\nAllowance for loan losses | (24,345) | (22,420) | 9\n\nLoans, net of allowance for loan losses | 1,323,643 | 1,301,286 | 2\n\nAccrued interest and accounts receivable | 101,223 | 107,363 | (6)\n\nPremises and equipment | 32,223 | 30,157 | 7\n\nGoodwill, MSRs and other intangible assets | 64,560 | 64,381 | \u2014\n\nOther assets | 178,197 | 159,308 | 12\n\nTotal assets | $4,002,814 | $3,875,393 | 3%\n\nCash and due from banks and deposits with banks\ndecreased driven by higher investment securities in Treasury and CIO, and Markets activities in CIB.\nFederal funds sold and securities purchased under resale agreements\n\nincreased driven by Markets, reflecting higher client-driven market-making activities.\nSecurities borrowed\nincreased driven by Markets, reflecting a higher demand for securities to cover short positions.\nRefer to Note 11 for additional i\n...\n55,463 | ( 52,761 ) | 2,702\n\nCommodity contracts:\n\nOTC | 8,340 | ( 5,848 ) | 2,492 | 8,049 | ( 5,084 ) | 2,965\n\nOTC\u2013cleared | 126 | ( 84 ) | 42 | 133 | ( 123 ) | 10\n\nExchange-traded (a) | 5,179 | ( 5,083 ) | 96 | 5,214 | ( 5,190 ) | 24\n\nTotal commodity contracts | 13,645 | ( 11,015 ) | 2,630 | 13,396 | ( 10,397 ) | 2,999\n\nDerivative receivables with appropriate legal opinion | 658,609 | ( 604,620 ) | 53,989 | (d) | 531,221 | ( 484,384 ) | 46,837 | (d)\n\nDerivative receivables where an appropriate legal opinion has not been either sought or obtained | 6,978 | 6,978 | 8,027 | 8,027\n\nTotal derivative receivables recognized on the Consolidated balance sheets | $665,587 | $60,967 | $539,248 | $54,864\n\nCollateral not nettable on the Consolidated balance sheets (b)(c) | ( 28,160 ) | ( 22,461 )\n\nNet amounts | $32,807 | $32,403\n\nJPMorgan Chase & Co./2024 Form 10-K | 215\n\nNotes to consolidated financial statements\n\n2024 | 2023\n\nDecember 31, (in millions) | Gross derivative payables | Amounts netted on the Consolidated balance sheets | Net derivative payables | Gross derivative payables | Amounts netted on the Consolidated balance sheets | Net derivative payables\n\nU.S. GAAP nettable derivative payables\n\nInterest rate contracts:\n\nOTC | $138,215 | $( 130,375 ) | $7,840 | $161,901 | $( 152,467 ) | $9,434\n\nOTC\u2013cleared | 134,555 | ( 134,262 ) | 293 | 76,007 | ( 75,729 ) | 278\n\nExchange-traded (a) | 363 | ( 352 ) | 11 | 436 | ( 390 ) | 46\n\nTotal interest rate contracts | 273,133 | ( 264,989 ) | 8,144 | 238,344 | ( 228,586 ) | 9,758\n\nCredit contracts:\n\nOTC | 11,381 | ( 10,133 ) | 1,248 | 10,332 | ( 9,313 ) | 1,019\n\nOTC\u2013cleared | 1,779 | ( 1,765 ) | 14 | 1,639 | ( 1,636 ) | 3\n\nTotal credit contracts | 13,160 | ( 11,898 ) | 1,262 | 11,971 | ( 10,949 ) | 1,022\n\nForeign exchange contracts:\n\nOTC | 251,860 | ( 238,292 ) | 13,568 | 209,386 | ( 199,173 ) | 10,213\n\nOTC\u2013cleared | 772 | ( 678 ) | 94 | 552 | ( 470 ) | 82\n\nExchange-traded (a) | 14 | \u2014 | 14 | 6 | \u2014 | 6\n\nTotal foreign exchange contracts | 252,646 | ( 238,970 ) | 13,676 | 209,944 | ( 199,643 ) | 10,301\n\nEquity contracts:\n\nOTC | 44,394 | ( 38,298 ) | 6,096 | 29,999 | ( 27,360 ) | 2,639\n\nExchange-traded (a) | 49,578 | ( 49,193 ) | 385 | 33,137 | ( 29,083 ) | 4,054\n\nTotal equity co\n...\nies-for-securities lending agreement and receives securities that can be pledged or sold as collateral, the Firm recognizes the securities received at fair value within other assets and the obligation to return those securities within accounts payable and other liabilities on the Consolidated balance sheets.\n\nDecember 31, 2024\n\n(in millions) | Gross amounts | Amounts netted on the Consolidated balance sheets | Amounts presented on the Consolidated balance sheets | Amounts not nettable on the Consolidated balance sheets (b) | Net amounts (c)\n\nAssets\n\nSecurities purchased under resale agreements | $607,154 | $( 312,183 ) | $294,971 | $( 282,220 ) | $12,751\n\nSecurities borrowed | 267,917 | ( 48,371 ) | 219,546 | ( 170,702 ) | 48,844\n\nLiabilities\n\nSecurities sold under repurchase agreements | $603,683 | $( 312,183 ) | $291,500 | $( 249,763 ) | $41,737\n\nSecurities loaned and other (a) | 58,989 | ( 48,371 ) | 10,618 | ( 10,557 ) | 61\n\nDecember 31, 2023\n\n(in millions) | Gross amounts | Amounts netted on the Consolidated balance sheets | Amounts presented on the Consolidated balance sheets | Amounts not nettable on the Consolidated balance sheets (b) | Net amounts (c)\n\nAssets\n\nSecurities purchased under resale agreements | $523,308 | $( 247,181 ) | $276,127 | $( 267,582 ) | $8,545\n\nSecurities borrowed | 244,046 | ( 43,610 ) | 200,436 | ( 144,543 ) | 55,893\n\nLiabilities\n\nSecurities sold under repurchase agreements | $459,985 | $( 247,181 ) | $212,804 | $( 182,011 ) | $30,793",
+   "meta": {
+    "section": "full document (head) / keyword passages ['Consolidated Financial Highlights', 'Consolidated statements of income', 'Consolidated balance sheets', 'Index to Consolidated Financial Statements']",
+    "truncated": true
+   }
+  },
+  {
+   "id": 5,
+   "kind": "sec_filing_text",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961724000225/jpm-20231231.htm",
+   "title": "SEC filing jpm-20231231.htm \u2014 full document (head) / keyword passages ['Consolidated Financial Highlights']",
+   "text": " the Consolidated statements of changes in stockholders\u2019 equity for the years ended December 31, 2023, 2022 and 2021, (v) the Consolidated statements of cash flows for the years ended December 31, 2023, 2022 and 2021, and (vi) the Notes to Consolidated Financial Statements.\n\n43\n\npage 44 not used\n\n44\n\nTable of contents\n\nFinancial: | Audited financial statements:\n\n46 | Three-Year Summary of Consolidated Financial Highlights | 162 | Management\u2019s Report on Internal Control Over Financial Reporting\n\n47 | Five-Year Stock Performance | 163 | Report of Independent Registered Public Accounting Firm\n\nManagement\u2019s discussion and analysis: | 166 | Consolidated Financial Statements\n\n48 | Introduction | 171 | Notes to Consolidated Financial Statements\n\n49 | Executive Overview\n\n54 | Consolidated Results of Operations\n\n58 | Consolidated Balance Sheets and Cash Flows Analysis | Supplementary information:\n\n62 | Explanation and Reconciliation of the Firm\u2019s Use of Non-GAAP Financial Measures | 310 | Distribution of assets, liabilities and stockholders\u2019 equity; interest rates and interest differentials\n\n65 | Business Segment Results | 315 | Glossary of Terms and Acronyms\n\n86 | Firmwide Risk Management\n\n90 | Strategic Risk Management\n\n91 | Capital Risk Management\n\n102 | Liquidity Risk Management\n\n111 | Credit and Investment Risk Management\n\n135 | Market Risk Management\n\n144 | Country Risk Management\n\n146 | Climate Risk Management\n\n147 | Operational Risk Management\n\n155 | Critical Accounting Estimates Used by the Firm\n\n159 | Accounting and Reporting Developments\n\n161 | Forward-Looking Statements\n\nJPMorgan Chase & Co./2023 Form 10-K | 45\n\nFinancial\nTHREE-YEAR SUMMARY OF CONSOLIDATED FINANCIAL HIGHLIGHTS (unaudited)\n\nAs of or for the year ended December 31, (in millions, except per share, ratio, employee data and where otherwise noted)\n\n2023 | 2022 | 2021\n\nSelected income statement data\n\nTotal net revenue | $158,104 | $128,695 | $121,649\n\nTotal noninterest expense | 87,172 | 76,140 | 71,343\n\nPre-provision profit (a) | 70,932 | 52,555 | 50,306\n\nProvision for credit losses | 9,320 | 6,389 | (9,256)\n\nIncome before income tax expense | 61,612 | 46,166 | 59,562\n\nIncome tax expense | 12,060 | 8,490 | 11,228\n\nNet income | $49,552 | $37,676 | ",
+   "meta": {
+    "section": "full document (head) / keyword passages ['Consolidated Financial Highlights']",
+    "truncated": false
+   }
+  },
+  {
+   "id": 6,
+   "kind": "xbrl_facts",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+   "title": "XBRL company facts \u2014 JPMORGAN CHASE & CO",
+   "text": "total_assets (Assets) | FY2024 | period instant..2024-12-31 | value 4002814000000 USD (4,002,814.0 million USD (= 4,002.814 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_assets (Assets) | FY2023 | period instant..2023-12-31 | value 3875393000000 USD (3,875,393.0 million USD (= 3,875.393 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_liabilities (Liabilities) | FY2024 | period instant..2024-12-31 | value 3658056000000 USD (3,658,056.0 million USD (= 3,658.056 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_liabilities (Liabilities) | FY2023 | period instant..2023-12-31 | value 3547515000000 USD (3,547,515.0 million USD (= 3,547.515 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nstockholders_equity (StockholdersEquity) | FY2024 | period instant..2024-12-31 | value 344758000000 USD (344,758.0 million USD (= 344.758 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nstockholders_equity (StockholdersEquity) | FY2023 | period instant..2023-12-31 | value 327878000000 USD (327,878.0 million USD (= 327.878 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270",
+   "meta": {
+    "company": {
+     "cik": 19617,
+     "ticker": "JPM",
+     "name": "JPMORGAN CHASE & CO"
+    }
+   }
+  },
+  {
+   "id": 7,
+   "kind": "xbrl_facts",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+   "title": "XBRL company facts \u2014 JPMORGAN CHASE & CO",
+   "text": "revenue (Revenues) | FY2024 | period 2024-01-01..2024-12-31 | value 177556000000 USD (177,556.0 million USD (= 177.556 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nrevenue (Revenues) | FY2023 | period 2023-01-01..2023-12-31 | value 158104000000 USD (158,104.0 million USD (= 158.104 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nnet_income (NetIncomeLoss) | FY2024 | period 2024-01-01..2024-12-31 | value 58471000000 USD (58,471.0 million USD (= 58.471 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nnet_income (NetIncomeLoss) | FY2023 | period 2023-01-01..2023-12-31 | value 49552000000 USD (49,552.0 million USD (= 49.552 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\neps_diluted (EarningsPerShareDiluted) | FY2024 | period 2024-01-01..2024-12-31 | value 19.75 USD/shares (19.75 USD per share) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\neps_diluted (EarningsPerShareDiluted) | FY2023 | period 2023-01-01..2023-12-31 | value 16.23 USD/shares (16.23 USD per share) | 10-K filed 2025-02-14 | accn 0000019617-25-000270",
+   "meta": {
+    "company": {
+     "cik": 19617,
+     "ticker": "JPM",
+     "name": "JPMORGAN CHASE & CO"
+    }
+   }
+  },
+  {
+   "id": 8,
+   "kind": "xbrl_facts",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+   "title": "XBRL company facts \u2014 JPMORGAN CHASE & CO",
+   "text": "revenue (Revenues) | FY2024 | period 2024-01-01..2024-12-31 | value 177556000000 USD (177,556.0 million USD (= 177.556 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nrevenue (Revenues) | FY2023 | period 2023-01-01..2023-12-31 | value 158104000000 USD (158,104.0 million USD (= 158.104 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nnet_income (NetIncomeLoss) | FY2024 | period 2024-01-01..2024-12-31 | value 58471000000 USD (58,471.0 million USD (= 58.471 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nnet_income (NetIncomeLoss) | FY2023 | period 2023-01-01..2023-12-31 | value 49552000000 USD (49,552.0 million USD (= 49.552 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\neps_diluted (EarningsPerShareDiluted) | FY2024 | period 2024-01-01..2024-12-31 | value 19.75 USD/shares (19.75 USD per share) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\neps_diluted (EarningsPerShareDiluted) | FY2023 | period 2023-01-01..2023-12-31 | value 16.23 USD/shares (16.23 USD per share) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_assets (Assets) | FY2024 | period instant..2024-12-31 | value 4002814000000 USD (4,002,814.0 million USD (= 4,002.814 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_assets (Assets) | FY2023 | period instant..2023-12-31 | value 3875393000000 USD (3,875,393.0 million USD (= 3,875.393 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_liabilities (Liabilities) | FY2024 | period instant..2024-12-31 | value 3658056000000 USD (3,658,056.0 million USD (= 3,658.056 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_liabilities (Liabilities) | FY2023 | period instant..2023-12-31 | value 3547515000000 USD (3,547,515.0 million USD (= 3,547.515 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nstockholders_equity (StockholdersEquity) | FY2024 | period instant..2024-12-31 | value 344758000000 USD (344,758.0 million USD (= 344.758 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nstockholders_equity (StockholdersEquity) | FY2023 | period instant..2023-12-31 | value 327878000000 USD (327,878.0 million USD (= 327.878 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270",
+   "meta": {
+    "company": {
+     "cik": 19617,
+     "ticker": "JPM",
+     "name": "JPMORGAN CHASE & CO"
+    }
+   }
+  },
+  {
+   "id": 9,
+   "kind": "sec_filing_text",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm",
+   "title": "SEC filing jpm-20251231.htm \u2014 full document (head) / keyword passages ['Noninterest-bearing', 'Interest-bearing', 'Total deposits']",
+   "text": "ring | $572,014 | $611,734 | $635,791 | NA | NA | NA\n\nInterest-bearing\n\nDemand (a) | 321,145 | 282,533 | 279,725 | 3.26% | 3.90% | 3.50%\n\nSavings (b) | 875,519 | 800,964 | 864,558 | 1.41 | 1.39 | 1.10\n\nTime | 222,983 | 223,503 | 145,827 | 3.96 | 4.93 | 4.74\n\nTotal interest-bearing deposits | 1,419,647 | 1,307,000 | 1,290,110 | 2.23 | 2.54 | 2.03\n\nTotal deposits in U.S. offices | 1,991,661 | 1,918,734 | 1,925,901 | 1.59 | 1.73 | 1.36\n\nNon-U.S. offices\n\nNoninterest-bearing | 32,169 | 26,858 | 24,747 | NA | NA | NA\n\nInterest-bearing\n\nDemand | 391,123 | 346,179 | 321,976 | 2.34 | 3.13 | 2.71\n\nTime | 91,612 | 94,871 | 86,443 | 4.73 | 5.86 | 5.82\n\nTotal interest-bearing deposits | 482,735 | 441,050 | 408,419 | 2.79 | 3.72 | 3.37\n\nTotal deposits in non-U.S. offices | 514,904 | 467,908 | 433,166 | 2.62 | 3.50 | 3.18\n\nTotal deposits | $2,506,565 | $2,386,642 | $2,359,067 | 1.80% | 2.08% | 1.70%\n\n(a)\nIncludes Negotiable Order of Withdrawal accounts, and certain trust accounts.\n(b)\nIncludes Money Market Deposit Accounts.\nRefer to Note 17 for additional information on deposits.\n\n104 | JPMorgan Chase & Co./2025 Form 10-K\n\nThe following table summarizes short-term and long-term funding, excluding deposits, as of December 31, 2025 and 2024, and average balances for the years ended December 31, 2025 and 2024. Refer to the Consolidated Balance Sheets Analysis on pages 55\u201357 and Note 11 for additional information.\n\nSources of funds (excluding deposits)\n\nAs of or for the year ended December 31, | Average\n\n(in millions) | 2025 | 2024 | 2025 | 2024\n\nCommercial paper | $12,111 | $14,932 | $12,274 | $11,398\n\nOther borrowed funds | 15,031 | 13,018 | 14,981 | 12,040\n\nFederal funds purchased | 199 | 567 | 1,413 | 1,547\n\nTotal short-term unsecured funding | $27,341 | $28,517 | $28,668 | $24,985\n\nSecurities sold under agreements to repurchase (a) | $433,161 | $291,500 | $516,262 | $357,144\n\nSecurities loaned (a) | 9,036 | 4,768 | 9,834 | 5,129\n\nOther borrowed funds | 37,634 | 24,943 | 38,638 | 25,504\n\nObligations of Firm-administered multi-seller conduits (b) | 18,174 | 18,228 | 17,764 | 18,620\n\nTotal short-term secured funding | $498,005 | $339,439 | $582,498 | $406,397\n\nSenior notes | $210,571 | $203,639 | $209,346 | $199,908\n\nSubordina\n...\nsessed when events or changes in circumstances indicate that the carrying value of an asset may not be fully recoverable.\nNote 17 \u2013\nDeposits\nAs of December 31, 2025 and 2024, noninterest-bearing and interest-bearing deposits were as follows:\n\nDecember 31, (in millions) | 2025 | 2024\n\nU.S. offices\n\nNoninterest-bearing (included $ 16,610 and $ 28,904 at fair value) (a) | $583,342 | $592,500\n\nInterest-bearing (included $ 1,085 and $ 1,101 at fair value) (a) | 1,452,729 | 1,345,914\n\nTotal deposits in U.S. offices | 2,036,071 | 1,938,414\n\nNon-U.S. offices\n\nNoninterest-bearing (included $ 3,099 and $ 2,255 at fair value) (a) | 37,057 | 26,806\n\nInterest-bearing (included $ 136 and $ 1,508 at fair value) (a) | 486,192 | 440,812\n\nTotal deposits in non-U.S. offices | 523,249 | 467,618\n\nTotal deposits | $2,559,320 | $2,406,032\n\n(a)\nIncludes structured notes classified as deposits for which the fair value option has been elected. Refer to Note 3 for further discussion.\nAs of December 31, 2025 and 2024, time deposits in denominations that met or exceeded the insured limit were as follows:\n\nDecember 31, (in millions) | 2025 | 2024\n\nU.S. offices | $155,114 | $149,239\n\nNon-U.S. offices (a) | 89,085 | 92,639\n\nTotal | $244,199 | $241,878\n\n(a)\nRepresents all time deposits in non-U.S. offices as these deposits typically exceed the insured limit.\n\nAs of December 31, 2025, the remaining maturities of interest-bearing time deposits were as follows:\n\nDecember 31, (in millions)\n\nU.S. | Non-U.S. | Total\n\n2026 | $223,575 | $85,868 | $309,443\n\n2027 | 746 | \u2014 | 746\n\n2028 | 195 | \u2014 | 195\n\n2029 | 612 | \u2014 | 612\n\n2030 | 156 | \u2014 | 156\n\nAfter 5 years | 130 | 118 | 248\n\nTotal | $225,414 | $85,986 | $311,400\n\nJPMorgan Chase & Co./2025 Form 10-K | 277\n\nNotes to consolidated financial statements\nNote 18 -\nLeases\nFirm as lessee\nAt December 31, 2025 JPMorganChase and its subsidiaries were obligated under a number of noncancellable leases, predominantly operating leases for premises and equipment used primarily for business purposes. These leases generally have terms of\n20\nyears or less, determined based on the contractual maturity of the lease, and include periods covered by options to extend or terminate the lease when the Firm is reasonably certain \n...\n025\n\n(Unaudited) Year ended December 31, (Taxable-equivalent interest and rates; in millions, except rates) | Average balance | Interest | Rate\n\nInterest-earning assets\n\nDeposits with banks:\n\nU.S. | $160,453 | $6,960 | 4.34%\n\nNon-U.S. | 225,931 | 6,139 | 2.72\n\nFederal funds sold and securities purchased under resale agreements:\n\nU.S. | 218,450 | 10,004 | 4.58\n\nNon-U.S. | 172,948 | 6,702 | 3.88\n\nSecurities borrowed:\n\nU.S. | 185,559 | 7,265 | 3.92\n\nNon-U.S. | 57,229 | 1,762 | 3.08\n\nTrading assets \u2013 debt instruments:\n\nU.S. | 369,664 | 16,255 | 4.40\n\nNon-U.S. | 195,613 | 8,686 | 4.44\n\nInvestment securities:\n\nU.S. | 684,466 | 26,173 | 3.82\n\nNon-U.S. | 53,494 | 2,025 | 3.79\n\nLoans:\n\nU.S. | 1,271,393 | 87,196 | 6.86\n\nNon-U.S. | 128,655 | 6,860 | 5.33\n\nAll other interest-earning assets, largely U.S. (a) | 110,504 | 7,739 | 7.00\n\nTotal interest-earning assets | 3,834,359 | 193,766 | 5.05\n\nInterest-bearing liabilities\n\nInterest-bearing deposits:\n\nU.S. | 1,419,647 | 31,625 | 2.23\n\nNon-U.S. | 482,735 | 13,487 | 2.79\n\nFederal funds purchased and securities loaned or sold under repurchase agreements:\n\nU.S. | 412,269 | 18,247 | 4.43\n\nNon-U.S. | 115,240 | 4,164 | 3.61\n\nTrading liabilities \u2013 debt, short-term and all other interest-bearing liabilities:\n\nU.S. | 215,043 | 7,113 | 3.31\n\nNon-U.S. | 141,009 | 4,150 | 2.94\n\nBeneficial interests issued by consolidated VIEs, predominantly U.S. | 27,052 | 1,218 | 4.50\n\nLong-term debt:\n\nU.S. | 341,531 | 17,612 | 5.16\n\nNon-U.S. | 9,407 | 282 | ",
+   "meta": {
+    "section": "full document (head) / keyword passages ['Noninterest-bearing', 'Interest-bearing', 'Total deposits']",
+    "truncated": true
+   }
+  },
+  {
+   "id": 10,
+   "kind": "sec_filing_text",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm",
+   "title": "SEC filing jpm-20251231.htm \u2014 full document (head) / keyword passages ['Total noninterest revenue', 'Net interest income', 'Provision for credit losses', 'Total net revenue', 'managed basis']",
+   "text": "ustments (a) | Managed basis | Reported | Fully taxable-equivalent adjustments (a) | Managed basis | Reported | Fully taxable-equivalent adjustments (a) | Managed basis\n\nOther income | $6,174 | $2,709 | $8,883 | $12,462 | (b) | $2,560 | (b) | $15,022 | $5,609 | $3,782 | $9,391\n\nTotal noninterest revenue | 87,004 | 2,709 | 89,713 | 84,973 | 2,560 | 87,533 | 68,837 | 3,782 | 72,619\n\nNet interest income | 95,443 | 425 | 95,868 | 92,583 | 477 | 93,060 | 89,267 | 480 | 89,747\n\nTotal net revenue | 182,447 | 3,134 | 185,581 | 177,556 | 3,037 | 180,593 | 158,104 | 4,262 | 162,366\n\nTotal noninterest expense | 95,640 | NA | 95,640 | 91,797 | NA | 91,797 | 87,172 | NA | 87,172\n\nPre-provision profit | 86,807 | 3,134 | 89,941 | 85,759 | 3,037 | 88,796 | 70,932 | 4,262 | 75,194\n\nProvision for credit losses | 14,212 | NA | 14,212 | 10,678 | NA | 10,678 | 9,320 | NA | 9,320\n\nIncome before income tax expense | 72,595 | 3,134 | 75,729 | 75,081 | 3,037 | 78,118 | 61,612 | 4,262 | 65,874\n\nIncome tax expense | 15,547 | 3,134 | 18,681 | 16,610 | (b) | 3,037 | (b) | 19,647 | 12,060 | 4,262 | 16,322\n\nNet income | $57,048 | NA | $57,048 | $58,471 | NA | $58,471 | $49,552 | NA | $49,552\n\nOverhead ratio | 52% | NM | 52% | 52% | NM | 51% | 55% | NM | 54%\n\n(a)\nFor other income, recognized in CIB, and for net interest income, predominantly recognized in CIB and Corporate.\n(b)\nEffective January 1, 2024, the Firm adopted updates to the Accounting for Investments in Tax Credit Structures guidance, under the modified retrospective method. Refer to Notes 1, 6, 14 and 25 for additional information.\n\nJPMorgan Chase & Co./2025 Form 10-K | 59\n\nNet interest income, net yield, and noninterest revenue excluding Markets\nIn addition to reviewing net interest income, net yield, and noninterest revenue on a managed basis, management also reviews these metrics excluding Markets, as shown below. Markets consists of CIB\u2019s Fixed Income Markets and Equity Markets. These metrics, which exclude Markets, are non-GAAP financial measures. Management reviews these metrics to assess the performance of the Firm\u2019s lending, investing (including asset-liability management) and deposit-raising activities, apart from any volatility associated with Markets activities. In add\n...\nmodified retrospective method. Refer to Notes 1, 6, 14 and 25 for additional information.\n\nJPMorgan Chase & Co./2025 Form 10-K | 59\n\nNet interest income, net yield, and noninterest revenue excluding Markets\nIn addition to reviewing net interest income, net yield, and noninterest revenue on a managed basis, management also reviews these metrics excluding Markets, as shown below. Markets consists of CIB\u2019s Fixed Income Markets and Equity Markets. These metrics, which exclude Markets, are non-GAAP financial measures. Management reviews these metrics to assess the performance of the Firm\u2019s lending, investing (including asset-liability management) and deposit-raising activities, apart from any volatility associated with Markets activities. In addition, management also assesses Markets business performance on a total revenue basis as offsets may occur across revenue lines. Management believes that these measures provide investors and analysts with alternative measures to analyze the revenue trends of the Firm.\n\nYear ended December 31, (in millions, except rates) | 2025 | 2024 | 2023\n\nNet interest income \u2013 reported (a) | $95,443 | $92,583 | $89,267\n\nFully taxable-equivalent adjustments | 425 | 477 | 480\n\nNet interest income \u2013 managed basis | $95,868 | $93,060 | $89,747\n\nLess: Markets net interest income (b) | 3,277 | 641 | (294)\n\nNet interest income excluding Markets | $92,591 | $92,419 | $90,041\n\nAverage interest-earning assets (a) | $3,834,359 | $3,537,567 | $3,325,708\n\nLess: Average Markets interest-earning assets (b) | 1,363,174 | 1,128,153 | 985,777\n\nAverage interest-earning assets excluding Markets | $2,471,185 | $2,409,414 | $2,339,931\n\nNet yield on average interest-earning assets \u2013 managed basis | 2.50% | 2.63% | 2.70%\n\nNet yield on average Markets interest-earning assets (b) | 0.24 | 0.06 | (0.03)\n\nNet yield on average interest-earning assets excluding Markets | 3.75% | 3.84% | 3.85%\n\nNoninterest revenue \u2013 reported | $87,004 | $84,973 | (c) | $68,837\n\nFully taxable-equivalent adjustments | 2,709 | 2,560 | (c) | 3,782\n\nNoninterest revenue \u2013 managed basis | $89,713 | $87,533 | $72,619\n\nLess: Markets noninterest revenue (b) | 32,505 | 29,366 | 28,258\n\nNoninterest revenue excluding Markets | $57,208 | $58,167 | $4\n...\ny incorporates Basel III Standardized RWA and the GSIB surcharge, both under rules currently in effect, as well as a simulation of capital depletion in a severe stress environment. At least annually, the assumptions, judgments and methodologies used to allocate capital are reassessed and, as a result, the capital allocated to the LOBs and Corporate may change.\n\nJPMorgan Chase & Co./2025 Form 10-K | 307\n\nNotes to consolidated financial statements\nSegment & Corporate results\nThe following table provides a summary of results for the Firm\u2019s reportable business segments and Corporate activities as of or for the years ended December 31, 2025, 2024 and 2023, on a managed basis. The Firm\u2019s definition of managed basis starts with the reported U.S. GAAP results and includes certain reclassifications to present total net revenue for the Firm as a whole (and for each of the reportable business segments and Corporate) on an FTE basis. Accordingly, revenue from investments that receive tax credits and tax-exempt securities is presented in the managed results on a basis comparable to taxable investments and securities. This allows management to assess the comparability of revenue from year-to-year arising from both taxable and tax-exempt\nsources. The corresponding income tax impact related to tax-exempt items is recorded within income tax expense/(benefit). These adjustments have no impact on net income as reported by the Firm as a whole or by the each of the LOBs and Corporate.\nThe Operating Committee reviews segment results including net interest income, noninterest revenue, noninterest expense, provision for credit losses and net income on a managed basis. The Operating Committee uses these measures to evaluate segment performance and to make key operating decisions, including resource and capital allocations.\nSegment & Corporate results and reconciliation\n(a)\n\n(Table continued on next page)\n\nAs of or for the year ended December 31, (in millions, except ratios) | Consumer & Community Banking | Commercial & Investment Bank | Asset & Wealth Management\n\n2025 | 2024 | 2023 | 2025 | 2024 | 2023 | 2025 | 2024 | 2023\n\nNoninterest revenue | $17,795 | $16,649 | $15,118 | $53,766 | $48,253 | $43,809 | $17,241 | $15,023 | $13,560\n\nNe",
+   "meta": {
+    "section": "full document (head) / keyword passages ['Total noninterest revenue', 'Net interest income', 'Provision for credit losses', 'Total net revenue', 'managed basis']",
+    "truncated": false
+   }
+  },
+  {
+   "id": 11,
+   "kind": "computation",
+   "url": "",
+   "title": "calc: [1345914+440812, 592500+26806, 1345914+440812+592500+26806]",
+   "text": "[1345914+440812, 592500+26806, 1345914+440812+592500+26806] = [1786726, 619306, 2406032]",
+   "meta": {}
+  },
+  {
+   "id": 12,
+   "kind": "xbrl_facts",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+   "title": "XBRL company facts \u2014 JPMORGAN CHASE & CO",
+   "text": "revenue (Revenues) | FY2024 | period 2024-01-01..2024-12-31 | value 177556000000 USD (177,556.0 million USD (= 177.556 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nrevenue (Revenues) | FY2023 | period 2023-01-01..2023-12-31 | value 158104000000 USD (158,104.0 million USD (= 158.104 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nnet_income (NetIncomeLoss) | FY2024 | period 2024-01-01..2024-12-31 | value 58471000000 USD (58,471.0 million USD (= 58.471 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nnet_income (NetIncomeLoss) | FY2023 | period 2023-01-01..2023-12-31 | value 49552000000 USD (49,552.0 million USD (= 49.552 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_assets (Assets) | FY2024 | period instant..2024-12-31 | value 4002814000000 USD (4,002,814.0 million USD (= 4,002.814 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_assets (Assets) | FY2023 | period instant..2023-12-31 | value 3875393000000 USD (3,875,393.0 million USD (= 3,875.393 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270",
+   "meta": {
+    "company": {
+     "cik": 19617,
+     "ticker": "JPM",
+     "name": "JPMORGAN CHASE & CO"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "kind": "computation",
+   "url": "",
+   "title": "calc: 177556 - 158104",
+   "text": "177556 - 158104 = 19452",
+   "meta": {}
+  },
+  {
+   "id": 14,
+   "kind": "computation",
+   "url": "",
+   "title": "calc: (177556 - 158104) / 158104 * 100",
+   "text": "(177556 - 158104) / 158104 * 100 = 12.303294034306532",
+   "meta": {}
+  },
+  {
+   "id": 15,
+   "kind": "computation",
+   "url": "",
+   "title": "calc: 58471 - 49552",
+   "text": "58471 - 49552 = 8919",
+   "meta": {}
+  },
+  {
+   "id": 16,
+   "kind": "computation",
+   "url": "",
+   "title": "calc: (58471 - 49552) / 49552 * 100",
+   "text": "(58471 - 49552) / 49552 * 100 = 17.99927349047465",
+   "meta": {}
+  },
+  {
+   "id": 17,
+   "kind": "computation",
+   "url": "",
+   "title": "calc: 4002814 - 3875393",
+   "text": "4002814 - 3875393 = 127421",
+   "meta": {}
+  },
+  {
+   "id": 18,
+   "kind": "computation",
+   "url": "",
+   "title": "calc: (4002814 - 3875393) / 3875393 * 100",
+   "text": "(4002814 - 3875393) / 3875393 * 100 = 3.2879504091585035",
+   "meta": {}
+  },
+  {
+   "id": 19,
+   "kind": "xbrl_facts",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+   "title": "XBRL company facts \u2014 JPMORGAN CHASE & CO",
+   "text": "revenue (Revenues) | FY2024 | period 2024-01-01..2024-12-31 | value 177556000000 USD (177,556.0 million USD (= 177.556 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nrevenue (Revenues) | FY2023 | period 2023-01-01..2023-12-31 | value 158104000000 USD (158,104.0 million USD (= 158.104 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nnet_income (NetIncomeLoss) | FY2024 | period 2024-01-01..2024-12-31 | value 58471000000 USD (58,471.0 million USD (= 58.471 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nnet_income (NetIncomeLoss) | FY2023 | period 2023-01-01..2023-12-31 | value 49552000000 USD (49,552.0 million USD (= 49.552 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_assets (Assets) | FY2024 | period instant..2024-12-31 | value 4002814000000 USD (4,002,814.0 million USD (= 4,002.814 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_assets (Assets) | FY2023 | period instant..2023-12-31 | value 3875393000000 USD (3,875,393.0 million USD (= 3,875.393 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\neps_diluted (EarningsPerShareDiluted) | FY2024 | period 2024-01-01..2024-12-31 | value 19.75 USD/shares (19.75 USD per share) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\neps_diluted (EarningsPerShareDiluted) | FY2023 | period 2023-01-01..2023-12-31 | value 16.23 USD/shares (16.23 USD per share) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_liabilities (Liabilities) | FY2024 | period instant..2024-12-31 | value 3658056000000 USD (3,658,056.0 million USD (= 3,658.056 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\ntotal_liabilities (Liabilities) | FY2023 | period instant..2023-12-31 | value 3547515000000 USD (3,547,515.0 million USD (= 3,547.515 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nstockholders_equity (StockholdersEquity) | FY2024 | period instant..2024-12-31 | value 344758000000 USD (344,758.0 million USD (= 344.758 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270\nstockholders_equity (StockholdersEquity) | FY2023 | period instant..2023-12-31 | value 327878000000 USD (327,878.0 million USD (= 327.878 billion)) | 10-K filed 2025-02-14 | accn 0000019617-25-000270",
+   "meta": {
+    "company": {
+     "cik": 19617,
+     "ticker": "JPM",
+     "name": "JPMORGAN CHASE & CO"
+    }
+   }
+  },
+  {
+   "id": 20,
+   "kind": "sec_filing_index",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/d167159d8k.htm",
+   "title": "SEC filings index \u2014 JPMORGAN CHASE & CO",
+   "text": "8-K | filed 2026-12-15 | period 2026-12-15 | accn 0001193125-26-497514 | https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/d167159d8k.htm\n8-K | filed 2026-12-07 | period 2026-12-07 | accn 0000019617-26-000424 | https://www.sec.gov/Archives/edgar/data/19617/000001961726000424/jpm-20261207.htm\n8-K | filed 2026-11-17 | period 2026-11-17 | accn 0000019617-26-000407 | https://www.sec.gov/Archives/edgar/data/19617/000001961726000407/jpm-20261117.htm\n8-K | filed 2026-10-20 | period 2026-10-20 | accn 0001193125-26-426704 | https://www.sec.gov/Archives/edgar/data/19617/000119312526426704/d351999d8k.htm\n8-K | filed 2026-10-13 | period 2026-10-13 | accn 0001628280-26-065616 | https://www.sec.gov/Archives/edgar/data/19617/000162828026065616/jpm-20261013.htm\n8-K | filed 2026-10-13 | period 2026-10-13 | accn 0001628280-26-065582 | https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/jpm-20261013.htm\n8-K | filed 2026-07-23 | period 2026-07-23 | accn 0001193125-26-314128 | https://www.sec.gov/Archives/edgar/data/19617/000119312526314128/d103985d8k.htm\n8-K | filed 2026-07-23 | period 2026-07-21 | accn 0000019617-26-000288 | https://www.sec.gov/Archives/edgar/data/19617/000001961726000288/jpm-20260721.htm",
+   "meta": {
+    "company": {
+     "cik": 19617,
+     "ticker": "JPM",
+     "name": "JPMORGAN CHASE & CO"
+    }
+   }
+  },
+  {
+   "id": 21,
+   "kind": "sec_filing_index",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/d167159d8k.htm",
+   "title": "SEC filings index \u2014 JPMORGAN CHASE & CO",
+   "text": "8-K | filed 2026-12-15 | period 2026-12-15 | accn 0001193125-26-497514 | https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/d167159d8k.htm\n8-K | filed 2026-12-07 | period 2026-12-07 | accn 0000019617-26-000424 | https://www.sec.gov/Archives/edgar/data/19617/000001961726000424/jpm-20261207.htm\n8-K | filed 2026-11-17 | period 2026-11-17 | accn 0000019617-26-000407 | https://www.sec.gov/Archives/edgar/data/19617/000001961726000407/jpm-20261117.htm\n8-K | filed 2026-10-20 | period 2026-10-20 | accn 0001193125-26-426704 | https://www.sec.gov/Archives/edgar/data/19617/000119312526426704/d351999d8k.htm\n8-K | filed 2026-10-13 | period 2026-10-13 | accn 0001628280-26-065616 | https://www.sec.gov/Archives/edgar/data/19617/000162828026065616/jpm-20261013.htm\n8-K | filed 2026-10-13 | period 2026-10-13 | accn 0001628280-26-065582 | https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/jpm-20261013.htm\n8-K | filed 2026-07-23 | period 2026-07-23 | accn 0001193125-26-314128 | https://www.sec.gov/Archives/edgar/data/19617/000119312526314128/d103985d8k.htm\n8-K | filed 2026-07-23 | period 2026-07-21 | accn 0000019617-26-000288 | https://www.sec.gov/Archives/edgar/data/19617/000001961726000288/jpm-20260721.htm\n8-K | filed 2026-07-14 | period 2026-07-14 | accn 0001628280-26-048086 | https://www.sec.gov/Archives/edgar/data/19617/000162828026048086/jpm-20260714.htm\n8-K | filed 2026-07-14 | period 2026-07-14 | accn 0001628280-26-048078 | https://www.sec.gov/Archives/edgar/data/19617/000162828026048078/jpm-20260714.htm\n8-K | filed 2026-06-25 | period 2026-06-24 | accn 0000019617-26-000241 | https://www.sec.gov/Archives/edgar/data/19617/000001961726000241/jpm-20260624.htm\n8-K | filed 2026-06-24 | period 2026-06-24 | accn 0001628280-26-045169 | https://www.sec.gov/Archives/edgar/data/19617/000162828026045169/jpm-20260624.htm\n8-K | filed 2026-06-24 | period 2026-06-24 | accn 0001628280-26-045167 | https://www.sec.gov/Archives/edgar/data/19617/000162828026045167/jpm-20260624.htm\n8-K | filed 2026-06-02 | period 2026-06-02 | accn 0001193125-26-253533 | https://www.sec.gov/Archives/edgar/data/19617/000119312526253533/d113536d8k.htm\n8-K | filed 2026-05-27 | period 2026-05-27 | accn 0001193125-26-242018 | https://www.sec.gov/Archives/edgar/data/19617/000119312526242018/d51433d8k.htm\n8-K | filed 2026-05-21 | period 2026-05-19 | accn 0000019617-26-000228 | https://www.sec.gov/Archives/edgar/data/19617/000001961726000228/jpm-20260519.htm\n8-K | filed 2026-05-07 | period 2026-05-06 | accn 0001193125-26-211978 | https://www.sec.gov/Archives/edgar/data/19617/000119312526211978/d903351d8k.htm\n8-K | filed 2026-04-24 | period 2026-04-21 | accn 0000019617-26-000119 | https://www.sec.gov/Archives/edgar/data/19617/000001961726000119/jpm-20260421.htm\n8-K | filed 2026-04-23 | period 2026-04-23 | accn 0001193125-26-173739 | https://www.sec.gov/Archives/edgar/data/19617/000119312526173739/d235028d8k.htm\n8-K | filed 2026-04-14 | period 2026-04-14 | accn 0001628280-26-025013 | https://www.sec.gov/Archives/edgar/data/19617/000162828026025013/jpm-20260414.htm\n8-K | filed 2026-04-14 | period 2026-04-14 | accn 0001628280-26-024990 | https://www.sec.gov/Archives/edgar/data/19617/000162828026024990/jpm-20260414.htm\n8-K | filed 2026-02-23 | period 2026-02-23 | accn 0001628280-26-010693 | https://www.sec.gov/Archives/edgar/data/19617/000162828026010693/jpm-20260223.htm\n8-K | filed 2026-02-05 | period 2026-02-05 | accn 0001193125-26-039427 | https://www.sec.gov/Archives/edgar/data/19617/000119312526039427/d23804d8k.htm\n8-K | filed 2026-01-22 | period 2026-01-20 | accn 0000019617-26-000052 | https://www.sec.gov/Archives/edgar/data/19617/000001961726000052/jpm-20260120.htm\n8-K | filed 2026-01-22 | period 2026-01-22 | accn 0001193125-26-019450 | https://www.sec.gov/Archives/edgar/data/19617/000119312526019450/d18152d8k.htm\n8-K | filed 2026-01-13 | period 2026-01-13 | accn 0001628280-26-001915 | https://www.sec.gov/Archives/edgar/data/19617/000162828026001915/jpm-20260113.htm\n8-K | filed 2026-01-13 | period 2026-01-13 | accn 0001628280-26-001902 | https://www.sec.gov/Archives/edgar/data/19617/000162828026001902/jpm-20260113.htm",
+   "meta": {
+    "company": {
+     "cik": 19617,
+     "ticker": "JPM",
+     "name": "JPMORGAN CHASE & CO"
+    }
+   }
+  }
+ ]
+}

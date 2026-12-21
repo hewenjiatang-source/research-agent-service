@@ -1,0 +1,65 @@
+# Runs on every push and pull request. No secrets, no API calls, no cost.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+
+  eval-offline:
+    # Re-scores the committed baseline reports with the scorer at the pinned agent commit.
+    # Catches a change to the gate, or an agent bump whose scorer scores the same reports differently.
+    name: Eval (stored reports)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check out the agent at AGENT_REF
+        run: |
+          ref=$(sed -n 's/^ARG AGENT_REF=//p' Dockerfile)
+          repo=$(sed -n 's/^ARG AGENT_REPO=//p' Dockerfile)
+          echo "agent $repo @ $ref"
+          git clone --quiet --filter=blob:none "$repo" agent
+          git -C agent checkout --quiet "$ref"
+      # The scorer only uses the standard library: no agent dependencies needed.
+      - run: python -m eval.run_eval --agent-dir agent --reports eval/reports --details eval-details.md
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-offline-details
+          path: eval-details.md
+          if-no-files-found: ignore
+
+  docker:
+    name: Docker build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build (not pushed)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: research-agent:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

@@ -1,0 +1,48 @@
+{
+  "agent_ref": "b40017b7c9d2460587185edf334c2b33af7cb5d3",
+  "tolerances": {},
+  "pooled": {
+    "accuracy": 0.7802197802197802,
+    "n_mapped": 91,
+    "citation_precision": 0.8015267175572519,
+    "n_cited": 131
+  },
+  "cases": [
+    {
+      "id": "aapl-fy2024",
+      "status": "ok",
+      "headline_missing": [],
+      "hard_flags": [
+        "unsupported_number"
+      ],
+      "n_mapped": 47,
+      "n_correct": 31,
+      "n_cited": 66,
+      "n_supported": 51
+    },
+    {
+      "id": "msft-fy2024",
+      "status": "ok",
+      "headline_missing": [],
+      "hard_flags": [
+        "unsupported_number"
+      ],
+      "n_mapped": 26,
+      "n_correct": 24,
+      "n_cited": 26,
+      "n_supported": 21
+    },
+    {
+      "id": "jpm-fy2024",
+      "status": "ok",
+      "headline_missing": [],
+      "hard_flags": [
+        "unsupported_number"
+      ],
+      "n_mapped": 18,
+      "n_correct": 16,
+      "n_cited": 39,
+      "n_supported": 33
+    }
+  ]
+}
