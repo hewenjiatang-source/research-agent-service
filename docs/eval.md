@@ -26,7 +26,7 @@ A run is compared with `eval/baseline.json`:
 | Check | Rule | Why |
 |---|---|---|
 | Report produced | every case that had a report still has one | |
-| Headline numbers | no case loses one it had | they come straight from the XBRL tool, so a miss is a real bug, not noise |
+| Headline numbers | no case loses one it had, among those its question asks for | they come straight from the XBRL tool, so a miss is a real bug, not noise |
 | Hard flags | no case gets a flag type it did not have | |
 | Accuracy (pooled) | at most 5 points below baseline | moves a few points between runs of the same agent |
 | Citation precision (pooled) | at most 10 points below baseline | same |
@@ -97,6 +97,14 @@ Commit the reports with the baseline: the offline CI job re-scores exactly those
 Checked by hand, the numbers marked wrong are mostly scorer mistakes: Apple's year-over-year changes
 read as the totals, Microsoft's growth percentages read as revenue, and JPMorgan's managed-basis
 revenue ($180.6B, a figure the bank reports itself) compared with the reported XBRL total ($177.6B).
+
+### Why only the headline numbers the question asks for
+
+The scorer checks revenue, net income and diluted EPS for every case, but none of the three
+questions asks for EPS. The first live CI run failed with "lost eps_diluted" on Apple and JPMorgan:
+the baseline run had mentioned EPS in passing, this run did not, and both reports answered the
+question. A strict check on something the question does not ask for is a flaky test, so the gate is
+strict only on the metrics named in the question (`required_headline` in `eval/run_eval.py`).
 
 ## Known limits
 

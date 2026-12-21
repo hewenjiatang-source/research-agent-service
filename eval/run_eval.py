@@ -36,15 +36,30 @@ from eval.gate import compare, pooled, render
 HERE = Path(__file__).resolve().parent
 CITED = ("supported", "misattributed", "unsupported", "derived_unverified", "dangling")
 
+# How a question asks for each headline metric. The scorer checks revenue, net income and diluted EPS
+# for every case, but none of the cases asks for EPS: a report that leaves it out answers the question,
+# and counting it made the gate flaky (one run mentions EPS in passing, the next does not).
+ASKED = {"revenue": ("revenue", "sales"), "net_income": ("net income", "net earnings", "profit"),
+         "eps_diluted": ("eps", "per share")}
 
-def summarize(result: dict, case_id: str) -> dict:
+
+def required_headline(case: dict) -> list[str]:
+    """The case's headline metrics that its question asks for; the gate is strict only on these."""
+    q = case["query"].lower()
+    return [m for m in case.get("headline", list(ASKED)) if any(k in q for k in ASKED.get(m, (m,)))]
+
+
+def summarize(result: dict, case_id: str, required: list[str] | None = None) -> dict:
     """Reduce the agent scorer's output for one report to what the gate compares."""
     if result.get("status") != "ok":
         return {"id": case_id, "status": result.get("status", "error")}
     counts, acc = result["citation"]["counts"], result.get("accuracy", {})
+    missing = acc.get("headline_missing", [])
+    if required is not None:
+        missing = [m for m in missing if m in required]
     return {
         "id": case_id, "status": "ok",
-        "headline_missing": acc.get("headline_missing", []),
+        "headline_missing": missing,
         "hard_flags": result["hard_flags"],
         "n_mapped": acc.get("n_mapped", 0), "n_correct": acc.get("n_correct", 0),
         "n_cited": sum(counts.get(k, 0) for k in CITED), "n_supported": counts.get("supported", 0),
@@ -130,7 +145,8 @@ def score(cases: list[dict], reports: Path, errors: dict[str, str]) -> tuple[lis
     for r in results:
         if r["id"] in errors:
             r["status"] = errors[r["id"]]
-    return [summarize(r, r["id"]) for r in results], render_markdown(aggregate(results), results)
+    required = {c["id"]: required_headline(c) for c in cases}
+    return [summarize(r, r["id"], required[r["id"]]) for r in results], render_markdown(aggregate(results), results)
 
 
 def main() -> int:

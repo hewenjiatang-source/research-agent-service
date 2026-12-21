@@ -4,7 +4,7 @@ from __future__ import annotations
 import copy
 
 from eval.gate import compare, pooled, render
-from eval.run_eval import summarize
+from eval.run_eval import required_headline, summarize
 
 
 def case(cid="aapl", **kw):
@@ -91,3 +91,19 @@ def test_summarize_scorer_output():
         "id": "aapl", "status": "ok", "headline_missing": ["eps_diluted"], "hard_flags": ["dangling_citation"],
         "n_mapped": 9, "n_correct": 8, "n_cited": 9, "n_supported": 7}
     assert summarize({"status": "missing_report"}, "jpm") == {"id": "jpm", "status": "missing_report"}
+
+
+def test_only_headline_metrics_the_question_asks_for_are_required():
+    asks = lambda q: required_headline({"query": q, "headline": ["revenue", "net_income", "eps_diluted"]})  # noqa: E731
+    assert asks("Apple FY2024 10-K: revenue, net income, operating cash flow") == ["revenue", "net_income"]
+    assert asks("JPMorgan Chase FY2024 10-K: total net revenue, net income, total deposits") == ["revenue", "net_income"]
+    assert asks("Compare Apple revenue, net income and diluted EPS") == ["revenue", "net_income", "eps_diluted"]
+    assert asks("Earnings per share trend") == ["eps_diluted"]
+
+
+def test_unrequested_headline_metric_is_not_counted_as_missing():
+    result = {"status": "ok", "hard_flags": [], "citation": {"counts": {}},
+              "accuracy": {"headline_missing": ["eps_diluted"], "n_mapped": 1, "n_correct": 1}}
+    assert summarize(result, "aapl", required=["revenue", "net_income"])["headline_missing"] == []
+    assert summarize(result, "aapl", required=["revenue", "eps_diluted"])["headline_missing"] == ["eps_diluted"]
+    assert summarize(result, "aapl")["headline_missing"] == ["eps_diluted"]  # no case info: count everything
