@@ -18,8 +18,14 @@ import sys
 from datetime import datetime, timezone
 
 from opentelemetry import trace
+from opentelemetry.sdk.trace.sampling import ALWAYS_ON, ParentBased
 
 tracer = trace.get_tracer("research-agent-service")
+
+# Cloud Run samples only some requests and passes that choice on in X-Cloud-Trace-Context (o=0/1).
+# The default sampler follows it, so most of our spans would be dropped. This service sees a few
+# requests an hour, so record every trace; spans still join Cloud Run's trace id.
+SAMPLER = ParentBased(root=ALWAYS_ON, remote_parent_not_sampled=ALWAYS_ON)
 _events = logging.getLogger("events")
 
 _SEVERITY = {"WARNING": "WARNING", "ERROR": "ERROR", "CRITICAL": "CRITICAL", "DEBUG": "DEBUG"}
@@ -83,14 +89,12 @@ def setup_tracing(exporter: str | None, project_id: str | None = None):
     from opentelemetry.sdk.trace import TracerProvider
     from opentelemetry.sdk.trace.export import BatchSpanProcessor, ConsoleSpanExporter
 
-    provider = TracerProvider(resource=Resource.create({"service.name": "research-agent-service"}))
+    provider = TracerProvider(resource=Resource.create({"service.name": "research-agent-service"}),
+                              sampler=SAMPLER)
+    install_propagator()
     if exporter == "gcp":
         from opentelemetry.exporter.cloud_trace import CloudTraceSpanExporter
-        from opentelemetry.propagate import set_global_textmap
-        from opentelemetry.propagators.cloud_trace_propagator import CloudTraceFormatPropagator
 
-        # Join the trace Cloud Run starts for each request (X-Cloud-Trace-Context header).
-        set_global_textmap(CloudTraceFormatPropagator())
         provider.add_span_processor(BatchSpanProcessor(CloudTraceSpanExporter(project_id=project_id)))
     elif exporter == "console":
         provider.add_span_processor(BatchSpanProcessor(ConsoleSpanExporter()))
@@ -98,6 +102,14 @@ def setup_tracing(exporter: str | None, project_id: str | None = None):
         raise ValueError(f"unknown OTEL_TRACES_EXPORTER: {exporter}")
     trace.set_tracer_provider(provider)
     return provider
+
+
+def install_propagator() -> None:
+    """Join the trace Cloud Run starts for each request (X-Cloud-Trace-Context header)."""
+    from opentelemetry.propagate import set_global_textmap
+    from opentelemetry.propagators.cloud_trace_propagator import CloudTraceFormatPropagator
+
+    set_global_textmap(CloudTraceFormatPropagator())
 
 
 def project_id_from_env() -> str | None:

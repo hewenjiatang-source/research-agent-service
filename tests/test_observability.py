@@ -14,12 +14,12 @@ from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanE
 
 from app.limits import InMemoryDailyQuota, InMemoryTokenBucket
 from app.main import create_app
-from app.observability import JsonFormatter, caller_hash, event, tracer
+from app.observability import SAMPLER, JsonFormatter, caller_hash, event, install_propagator, tracer
 from tests.test_api import QUERY, FakeRunner, wait_for_status
 from tests.test_cache_limits import BrokenRedis, settings, token_for
 
 SPANS = InMemorySpanExporter()
-_provider = TracerProvider()
+_provider = TracerProvider(sampler=SAMPLER)  # the sampler the app installs
 _provider.add_span_processor(SimpleSpanProcessor(SPANS))
 trace.set_tracer_provider(_provider)  # once per process; app code uses the global provider
 
@@ -219,3 +219,30 @@ def test_monitoring_configs_match_the_logged_fields():
         json.loads(t.replace("${CHANNEL}", "x"))
         for used in re.findall(r"logging\.googleapis\.com/user/(\w+)", t):
             assert used in metrics, used
+
+
+# --- joining Cloud Run's trace ---------------------------------------------------------------
+
+@pytest.mark.parametrize("flag", ["o=0", "o=1"])
+def test_spans_join_cloud_run_trace_even_when_it_did_not_sample(flag):
+    """Cloud Run passes its trace id and sampling choice; our spans keep the id and are always recorded."""
+    from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
+
+    install_propagator()
+    trace_id = "0123456789abcdef0123456789abcdef"
+
+    async def body():
+        runner = FakeRunner()
+        runner.release.set()
+        app = create_app(runner=runner, settings=settings())
+        FastAPIInstrumentor.instrument_app(app, tracer_provider=_provider)
+        async with client(app) as c:
+            job = (await c.post("/reports", json={"query": QUERY},
+                                headers={"X-Cloud-Trace-Context": f"{trace_id}/123;{flag}"})).json()
+            await wait_for_status(c, job["id"], "succeeded")
+    asyncio.run(body())
+    spans = {s.name: s for s in SPANS.get_finished_spans()}
+    for name in ["POST /reports", "cache.lookup", "report.job", "agent.run"]:
+        assert name in spans, name
+        assert format(spans[name].context.trace_id, "032x") == trace_id, name
+        assert spans[name].context.trace_flags.sampled, name
